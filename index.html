@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Yau, Senior iOS Engineer</title>
+  <meta name="description" content="Senior iOS engineer in New York City. Twelve years in mobile, more than eight of them on streaming apps including Max, discovery+, FOX Nation and IROKOtv.">
+  <link rel="canonical" href="https://michaelyau.com/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Michael Yau">
+  <meta property="og:title" content="Michael Yau, Senior iOS Engineer">
+  <meta property="og:description" content="Senior iOS engineer in New York City. Twelve years in mobile, more than eight of them on streaming apps including Max, discovery+, FOX Nation and IROKOtv.">
+  <meta property="og:url" content="https://michaelyau.com/">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header shell">
+  <a class="identity" href="/">Michael Yau <span>Senior iOS Engineer</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/about/">About</a>
+    <a href="/resume.pdf">Resume (PDF)</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero shell" aria-labelledby="intro-title">
+  <p class="eyebrow">Senior iOS engineer · New York City</p>
+  <div class="hero-grid">
+    <div>
+      <h1 id="intro-title">Twelve years <span>building iOS apps</span><b>.</b></h1>
+      <p class="hero-intro">I’m Michael. More than eight of those years went into streaming apps: Max, discovery+, FOX Nation and IROKOtv. I designed and built the shared analytics SDK used by Max and discovery+, and I have often been the only iOS engineer on a shipping product.</p>
+      <div class="hero-actions">
+        <a class="button" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+        <a class="arrow-link" href="mailto:contact@michaelyau.com">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <aside class="now" aria-label="Current role">
+      <p class="eyebrow">Currently</p>
+      <p>Responsible for all iOS development at GNOMI, an AI news app.</p>
+    </aside>
+  </div>
+  <p class="places"><span class="eyebrow">Where I’ve worked</span> <span>GNOMI</span> <span>FOX</span> <span>Warner Bros. Discovery</span> <span>IROKO</span></p>
+</section>
+
+<section class="section shell" id="work" aria-labelledby="work-title">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">01 / Selected work</p>
+      <h2 id="work-title">Work that recurs across my roles.</h2>
+    </div>
+    <a class="arrow-link" href="#experience">Full experience <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <article class="card" id="sdk" aria-labelledby="sdk-title">
+    <div class="card-top">
+      <div class="card-copy">
+        <p class="eyebrow">Warner Bros. Discovery / Shared infrastructure</p>
+        <h3 id="sdk-title">One analytics SDK for Max and discovery+.</h3>
+        <p>I designed and built the shared, typed Swift SDK used by discovery+ and Max on iOS and tvOS, serving millions of users.</p>
+        <ul class="tags"><li>Swift</li><li>SDK design</li><li>Code generation</li><li>Event versioning</li></ul>
+      </div>
+      <aside class="panel" aria-labelledby="sdk-panel">
+        <p class="eyebrow">What the compiler checks</p>
+        <h4 id="sdk-panel">Event mistakes caught before the app runs.</h4>
+        <dl>
+          <div><dt>Missing required field</dt><dd><b>Compile error</b></dd></div>
+          <div><dt>Wrong type</dt><dd><b>Compile error</b></dd></div>
+          <div><dt>Misspelled key</dt><dd>Never hand-written</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="points">
+      <div>
+        <h4>Typed events, generated from the schema</h4>
+        <p>Apps pass typed Swift structs, so a missing required field fails at compile time and a key is never misspelled.</p>
+        <p>I built the generator that turns the central Swagger schemas into those structs. No name, type or optional field is written by hand, so none can drift from the source of truth.</p>
+      </div>
+      <div>
+        <h4>Several versions of each event in one SDK</h4>
+        <p>discovery+ and Max needed to measure different things, and maintaining two versions of the SDK would have cost too much.</p>
+        <p>I chose to support multiple versions of each event inside one SDK version, so one SDK served both apps.</p>
+      </div>
+    </div>
+    <details class="more">
+      <summary>More from Warner Bros. Discovery</summary>
+      <ul>
+        <li>Ended unbounded memory growth from permanently retained video players in the GO apps.</li>
+        <li>Built server-driven show screens and the profile screens for discovery+, extended its favorites, and built PIN and child-profile management for Max.</li>
+        <li>Manually queued accessibility announcements where the in-house layout layer needed it, and wrote XCUITest coverage for both apps.</li>
+        <li>Onboarded engineers moving from web development to iOS, reviewed their code and helped them when stuck.</li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="card" id="crashes" aria-labelledby="crashes-title">
+    <div class="card-top">
+      <div class="card-copy">
+        <p class="eyebrow">Four apps / Crash diagnosis</p>
+        <h3 id="crashes-title">Crashes that started in someone else’s code.</h3>
+        <p>At four companies, the crash dragging down an app’s crash-free rate turned out to start in third-party code. Swizzling figures in three of them: twice as the cause, once as my fix.</p>
+        <ul class="tags"><li>Crashlytics</li><li>Method swizzling</li><li>Data races</li><li>AVFoundation</li></ul>
+      </div>
+      <aside class="panel" aria-labelledby="crash-panel">
+        <p class="eyebrow">Where each crash started</p>
+        <h4 id="crash-panel">Four apps, four pieces of third-party code.</h4>
+        <dl>
+          <div><dt>GNOMI</dt><dd>Telemetry SDK</dd></div>
+          <div><dt>FOX Nation</dt><dd>Analytics SDK</dd></div>
+          <div><dt>GO apps</dt><dd>Open-source library</dd></div>
+          <div><dt>IROKOtv</dt><dd>DRM vendor SDK</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="points">
+      <div>
+        <span class="eyebrow">GNOMI</span>
+        <h4>A data race in AWS’s OpenTelemetry Swift SDK</h4>
+        <p>The app crashed at launch when several network requests started while the SDK was still initializing. I made its session tracking thread-safe without introducing deadlocks, backed by a deterministic reproduction and concurrency tests.</p>
+        <p>I reported it upstream as <a class="prose-link" href="https://github.com/aws-observability/aws-otel-swift/issues/112">aws-otel-swift #112</a> and shipped from a fork. The crash has not recurred.</p>
+      </div>
+      <div>
+        <span class="eyebrow">FOX Nation</span>
+        <h4>AVFoundation swizzled by an analytics SDK</h4>
+        <p>The player crashed when it was opened after a video had already played. The SDK’s symbols were obfuscated, so I worked from the one internal player call visible in the crash.</p>
+        <p>The cause was a third-party analytics SDK swizzling AVFoundation. Switching that off, with an option obtained from the vendor, ended the crash.</p>
+      </div>
+      <div>
+        <span class="eyebrow">GO apps, Warner Bros. Discovery</span>
+        <h4>A dictionary library that broke navigation on iOS 13</h4>
+        <p>The crash hit only iPhones with the iPhone X layout and reproduced only on a physical device. With a debugger attached to a colleague’s phone, I traced it to an open-source library that swizzled Foundation dictionaries app-wide.</p>
+        <p>Other code depended on the library, so I fixed it with a targeted change instead of removing it. The crash-free rate returned to where it was before iOS 13.</p>
+      </div>
+      <div>
+        <span class="eyebrow">IROKOtv</span>
+        <h4>A DRM vendor SDK that crashed background downloads</h4>
+        <p>The app’s main source of crashes was a crash on background downloads inside the vendor’s MPEG-DASH and OMA DRM SDK.</p>
+        <p>When no fix came from the vendor, I shipped a targeted runtime workaround, and downloading several videos in the background then worked.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" id="subscriptions" aria-labelledby="subs-title">
+    <div class="card-top solo">
+      <div class="card-copy">
+        <p class="eyebrow">IROKO, FOX, GNOMI / StoreKit</p>
+        <h3 id="subs-title">Subscription flows, built or rebuilt three times.</h3>
+      </div>
+    </div>
+    <div class="points three">
+      <div>
+        <span class="eyebrow">IROKO</span>
+        <h4>Built</h4>
+        <p>Subscriptions for IROKOtv and IROKO+, written as a ReactiveSwift wrapper around StoreKit.</p>
+      </div>
+      <div>
+        <span class="eyebrow">FOX Nation</span>
+        <h4>Migrated</h4>
+        <p>Moved the app from StoreKit 1 to StoreKit 2 alone, wrapping StoreKit 2 behind the existing delegate interface so surrounding code and tests stayed valid. Shipped with no purchase or restore problems.</p>
+      </div>
+      <div>
+        <span class="eyebrow">GNOMI</span>
+        <h4>Rebuilt</h4>
+        <p>Rebuilt the StoreKit 2 layer alone, adding a second subscription tier, restores, offer codes, account binding, backend entitlement sync and finishing of pending transactions at launch.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" id="iroko" aria-labelledby="iroko-title">
+    <div class="card-top solo">
+      <div class="card-copy">
+        <p class="eyebrow">IROKO / iOS and tvOS</p>
+        <h3 id="iroko-title">New users browsing in seconds, not minutes.</h3>
+        <p>I was the sole iOS engineer for IROKOtv and its French-language sibling IROKO+, two targets from one codebase. Many of their viewers were in Nigeria.</p>
+        <ul class="tags"><li>Realm</li><li>AVPlayer</li><li>HLS</li><li>FairPlay</li><li>tvOS</li></ul>
+      </div>
+    </div>
+    <div class="points">
+      <div>
+        <h4>A starter catalog inside the app</h4>
+        <p>A new user waited minutes before they could browse and pick something to watch, because the app started empty and downloaded the catalog’s whole history of changes.</p>
+        <p>I bundled a compacted 2–3 MB Realm starter catalog, refreshed with each release, and reused the existing sync to fetch only what was newer. The wait dropped to seconds with no backend work, and the Android team adopted the same approach.</p>
+      </div>
+      <div>
+        <h4>Playback failures traced to one video variant</h4>
+        <p>Video sometimes failed to play at all for viewers in Nigeria. I instrumented AVPlayer for time to first frame, bitrate, stalls, seeks and watch time.</p>
+        <p>Logging the active HLS variant on each player error tied the failures to a single variant. Once the video team re-encoded it, the failures stopped.</p>
+      </div>
+    </div>
+    <details class="more">
+      <summary>The Apple TV app</summary>
+      <ul>
+        <li>Built and launched the tvOS app from scratch without designs, writing an in-house FairPlay integration in place of the vendor DRM SDK.</li>
+        <li>Brought in an intern for tvOS and taught her by example until she built screens on her own against my data layer; she became a junior engineer.</li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="card" id="gnomi" aria-labelledby="gnomi-title">
+    <div class="card-top solo">
+      <div class="card-copy">
+        <p class="eyebrow">GNOMI / 2025 to present</p>
+        <h3 id="gnomi-title">All iOS development for an AI news app.</h3>
+        <p>GNOMI has a personalized news feed, multi-model chat, bias analysis and finance tools. I am responsible for all of its iOS development and ship 2–3 releases a week, automated with fastlane.</p>
+        <ul class="tags"><li>SwiftUI</li><li>StoreKit 2</li><li>Swift concurrency</li><li>fastlane</li></ul>
+      </div>
+    </div>
+    <div class="points">
+      <div>
+        <h4>The chat rewrite</h4>
+        <p>I did most of a full rewrite of the chat. Isolating the streaming reply so only one view redraws per update keeps scrolling smooth in long conversations.</p>
+        <p>The rewrite also added LaTeX, copy and attachments for Gemini models.</p>
+      </div>
+      <div>
+        <h4>The news feed</h4>
+        <p>I built the redesigned feed with country and category filters, trending and global sections, and entry points into chat and bias analysis.</p>
+        <p>Each card can load a short “why it matters to you” line. Most topics don’t have one, so I chose not to show a loading placeholder for it, which keeps cards from jumping around.</p>
+      </div>
+    </div>
+    <details class="more">
+      <summary>More from GNOMI</summary>
+      <ul>
+        <li>Cut memory use on image-heavy screens by fixing thumbnail downsampling that applied the display scale twice.</li>
+        <li>Proposed the preselected-defaults onboarding that replaced a required-selection flow, and added the per-step tracking used to compare the two.</li>
+        <li>Designed the agent workflow I ship with, described under <a class="prose-link" href="#agents">how I work with coding agents</a>.</li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section class="section shell" id="experience" aria-labelledby="experience-title">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">02 / Experience</p>
+      <h2 id="experience-title">Where I’ve worked.</h2>
+    </div>
+    <a class="arrow-link" href="/resume.pdf">Resume (PDF) <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="roles">
+    <div class="role">
+      <span class="role-dates">Nov 2025 – Present</span>
+      <span class="role-name">GNOMI <span>Senior iOS Engineer</span></span>
+      <p>Responsible for all iOS development. Did most of the chat rewrite, built the redesigned news feed, rebuilt the StoreKit 2 subscription layer and fixed a launch crash inside AWS’s OpenTelemetry Swift SDK.</p>
+    </div>
+    <div class="role">
+      <span class="role-dates">May 2024 – Dec 2025</span>
+      <span class="role-name">FOX, via HKY LLC <span>Senior iOS Developer (Contract)</span></span>
+      <p>Maintained FOX Nation, for a period as its only iOS engineer, then joined the FOX One team while still covering FOX Nation. Migrated FOX Nation to StoreKit 2, traced a player crash into a third-party analytics SDK, and built server-driven components for FOX One and fixed logic in its feed, where live items refresh and drop out in real time. For an A/B test of the show detail layout, proposed and built a metric that counts a view only after sustained watching.</p>
+    </div>
+    <div class="role">
+      <span class="role-dates">Jul 2019 – Sep 2023</span>
+      <span class="role-name">Warner Bros. Discovery <span>Senior Software Engineer (iOS)</span></span>
+      <p>Five teams over four years, from stabilizing the legacy GO apps to shared infrastructure for discovery+ and Max. Designed and built the shared, typed Swift analytics SDK both apps used, restored the GO apps’ crash-free rate after an iOS 13 crash, and built server-driven screens for discovery+ and Max.</p>
+    </div>
+    <div class="role">
+      <span class="role-dates">May 2016 – Jul 2019</span>
+      <span class="role-name">IROKO Partners <span>Senior iOS Engineer</span></span>
+      <p>Sole iOS engineer for IROKOtv and IROKO+. Cut a new user’s wait before browsing from minutes to seconds, fixed the app’s main source of crashes, and built and launched the tvOS app with an in-house FairPlay integration.</p>
+    </div>
+    <div class="role">
+      <span class="role-dates">Jun 2015 – May 2016</span>
+      <span class="role-name">OTG Management <span>Software Engineer (iOS)</span></span>
+      <p>Built an iPad seating-management prototype that went into restaurant use.</p>
+    </div>
+    <div class="role">
+      <span class="role-dates">Dec 2014 – Jun 2015</span>
+      <span class="role-name">HouseTab <span>iOS Engineer</span></span>
+      <p>Sole iOS engineer; rebuilt the networking, model and UI layers of an app for paying bar and restaurant tabs through Stripe.</p>
+    </div>
+    <div class="role">
+      <span class="role-dates">Jan 2014 – Dec 2014</span>
+      <span class="role-name">Early work <span>Contractor and intern</span></span>
+      <p>Independent contractor from May to December 2014, after an internship at TurnToTech from January to May.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section shell about" id="about" aria-labelledby="about-title">
+  <div class="about-copy">
+    <p class="eyebrow">03 / About</p>
+    <h2 id="about-title">Biology first, then code.</h2>
+    <p>I found programming while studying biology at Stony Brook University, where bioinformatics courses had me using R to analyze genomic data. It became a hobby, and after some Python, PHP and MySQL I moved to iOS and joined TurnToTech, an iOS bootcamp, to firm up the fundamentals.</p>
+    <h3 id="agents">How I work with coding agents</h3>
+    <p>I designed the workflow I run tickets through: clarification, implementation, self-verification, a capped review by a second model and a documented merge request. The implementing model first flags anything unclear or contradictory in the ticket, and it gets a concrete way to check the behavior itself.</p>
+    <p>I write the specifications and verify the behavior myself in the app, in dev and production. A teammate on another platform uses the workflow to cover iOS when I am out.</p>
+    <a class="arrow-link" href="/about/">More about me <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="toolkit" id="skills">
+    <h3 class="eyebrow">Toolkit</h3>
+    <dl>
+      <div><dt>Languages and UI</dt><dd>Swift, Objective-C, SwiftUI, UIKit, Core Animation, TypeScript, React Native</dd></div>
+      <div><dt>Media</dt><dd>AVFoundation and AVPlayer, Core Media, HLS, FairPlay</dd></div>
+      <div><dt>Platform and architecture</dt><dd>StoreKit 2, Swift concurrency, Combine, ReactiveSwift, Realm, SQLite, server-driven UI, SDK design, MVVM, Clean Architecture</dd></div>
+      <div><dt>Quality and delivery</dt><dd>Swift Testing, XCTest, XCUITest, Crashlytics, Remote Config, fastlane, GitLab CI, agent-assisted development with cross-model review</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer shell" id="contact">
+  <div class="contact">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>Get in touch.</h2>
+    </div>
+    <a class="contact-mail" href="mailto:contact@michaelyau.com">contact@michaelyau.com <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="footer-row">
+    <span>© 2026 Michael Yau · New York City</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/yaumichael/">LinkedIn</a>
+      <a href="https://github.com/NSIRLConnection">GitHub</a>
+      <a href="/resume.pdf">Resume (PDF)</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

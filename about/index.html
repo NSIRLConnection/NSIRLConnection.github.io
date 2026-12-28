@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Michael Yau</title>
+  <meta name="description" content="How Michael Yau went from biology and bioinformatics to twelve years of iOS work, and how he works with coding agents.">
+  <link rel="canonical" href="https://michaelyau.com/about/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Michael Yau">
+  <meta property="og:title" content="About Michael Yau">
+  <meta property="og:description" content="How Michael Yau went from biology and bioinformatics to twelve years of iOS work, and how he works with coding agents.">
+  <meta property="og:url" content="https://michaelyau.com/about/">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header shell">
+  <a class="identity" href="/">Michael Yau <span>Senior iOS Engineer</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/about/" aria-current="page">About</a>
+    <a href="/resume.pdf">Resume (PDF)</a>
+  </nav>
+</header>
+
+<main id="main">
+<article class="prose shell">
+  <p class="eyebrow"><a href="/">Michael Yau</a> / About</p>
+  <h1>A little about me.</h1>
+  <div class="profile">
+    <img src="/assets/profile.jpg" width="72" height="72" alt="Michael Yau">
+    <p><strong>Michael Yau</strong>Senior iOS Engineer · New York City</p>
+  </div>
+
+  <p>I’m a senior iOS engineer with twelve years in mobile, more than eight of them on streaming apps including Max, discovery+, FOX Nation and IROKOtv. I’m currently responsible for all iOS development at GNOMI, an AI news app.</p>
+
+  <h2>How I got here</h2>
+  <p>My coursework at Stony Brook University was in biology, with a specialization in ecology and evolution. Bioinformatics courses introduced me to programming: I learned R to analyze genomic data from the NCBI sequence database, and programming became a hobby.</p>
+  <p>After some time with Python, PHP and MySQL, I moved to iOS and joined TurnToTech, an iOS bootcamp, to iron out gaps in the fundamentals. I interned there too, and after I found a job I kept going back to help students going through the bootcamp. Early roles followed at HouseTab, where I rebuilt an app for paying bar and restaurant tabs, and at OTG Management, where an iPad seating prototype I built went into restaurant use.</p>
+  <p>From 2016 to 2025 I worked on streaming apps at IROKO, Warner Bros. Discovery and FOX.</p>
+
+  <h2>What I’m good at</h2>
+  <ul>
+    <li><strong>Tracing production crashes into third-party code.</strong> At four companies, the crash dragging down an app’s crash-free rate turned out to start in an SDK or library someone else wrote. <a href="/#crashes">The four cases</a> are on the homepage.</li>
+    <li><strong>Building measurement that product decisions can rely on.</strong> I designed and built <a href="/#sdk">the shared analytics SDK</a> used by Max and discovery+. At IROKO, player instrumentation I added tied playback failures to a single video variant. At FOX I proposed and built a metric that counts a view only after sustained watching, and at GNOMI I added the per-step tracking used to compare two onboarding flows.</li>
+    <li><strong>Building and rebuilding iOS subscription flows.</strong> I have done it <a href="/#subscriptions">three times</a>: at IROKO, FOX Nation and GNOMI.</li>
+  </ul>
+
+  <h2>Working alone and with others</h2>
+  <p>I have often been the only iOS engineer on a product: at HouseTab, at IROKO and for a period on FOX Nation. At Warner Bros. Discovery I worked on five teams over four years, and at FOX One on a larger iOS team.</p>
+  <p>At IROKO I brought in an intern for tvOS and taught her by example until she built screens on her own against my data layer; she became a junior engineer. At Warner Bros. Discovery I onboarded engineers moving from web development to iOS, reviewed their code and helped them when stuck.</p>
+
+  <h2 id="agents">How I work with coding agents</h2>
+  <p>At GNOMI I built a reusable workflow that I run tickets through, and I choose which model implements each ticket.</p>
+  <ul>
+    <li>Before writing code, the implementing model flags anything unclear, contradictory or nonsensical in the ticket.</li>
+    <li>It is given a concrete way to verify the intended behavior itself.</li>
+    <li>It requests review from a second model, applies the corrections that make sense and asks me when something is unclear. Review is capped at five rounds.</li>
+    <li>It opens a merge request with the ticket, a description, the decisions made and why, and screenshots, video or data tables where they apply.</li>
+    <li>After a ticket ships, both models suggest improvements to the workflow or to that feature’s documentation, so the workflow improves over time.</li>
+  </ul>
+  <p>I write the specifications and verify the behavior myself in the app, in dev and production, and check it against web and Android. I shared the workflow with my team, and a teammate on another platform uses it to cover iOS when I am out.</p>
+
+  <p><a href="/#work">See selected work</a>, <a href="/resume.pdf">read my resume (PDF)</a> or <a href="mailto:contact@michaelyau.com">email me</a>.</p>
+</article>
+</main>
+
+<footer class="site-footer shell" id="contact">
+  <div class="contact">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>Get in touch.</h2>
+    </div>
+    <a class="contact-mail" href="mailto:contact@michaelyau.com">contact@michaelyau.com <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="footer-row">
+    <span>© 2026 Michael Yau · New York City</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/yaumichael/">LinkedIn</a>
+      <a href="https://github.com/NSIRLConnection">GitHub</a>
+      <a href="/resume.pdf">Resume (PDF)</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
